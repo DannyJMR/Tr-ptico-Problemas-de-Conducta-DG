@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22282A">
+<title>Problemas de conducta · Tríptico 3D</title>
+<meta name="claude:search" content="Tríptico interactivo en 3D sobre problemas de conducta en la escuela, basado en un manual para psicólogos y educadores. Se abre y se gira como un folleto de seis caras, con índice, lectura completa y lupa. Colores verde azulado, crema y vino.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4E4C2;--paper:#FBEDD0;--ink:#2B3234;--muted:#5A6461;
+  --teal:#2B3234;--teal2:#8FA68A;--rust:#964361;--wine:#450616;--sand:#E8D6B0;
+  --line:#E3D8BC;--glass:rgba(251,237,208,.86);--shadow:rgba(34,65,69,.2);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(ellipse at 15% 16%,rgba(72,131,109,.16),transparent 34%),
+ radial-gradient(ellipse at 86% 77%,rgba(150,67,97,.10),transparent 31%),
+ linear-gradient(135deg,transparent 48.8%,rgba(34,65,69,.025) 49%,transparent 49.2%)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:1}
+header{position:fixed;z-index:3;left:clamp(16px,3.2vw,46px);top:calc(env(safe-area-inset-top,0px) + 19px);pointer-events:none;max-width:min(590px,70vw)}
+.kicker{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+h1{font:600 clamp(23px,2.6vw,34px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0;color:var(--ink)}
+header p{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.45}
+#counter{position:fixed;z-index:3;right:clamp(15px,3vw,40px);top:calc(env(safe-area-inset-top,0px) + 22px);padding:9px 13px;border-radius:999px;background:var(--glass);border:1px solid rgba(34,65,69,.12);backdrop-filter:blur(14px);font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--teal);box-shadow:0 6px 22px var(--shadow)}
+#dots{position:fixed;z-index:3;right:clamp(13px,2.5vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+#dots button{width:29px;height:29px;padding:0;border-radius:50%;font-size:10px;font-weight:800;border:1px solid rgba(34,65,69,.16);color:var(--ink);background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 4px 14px var(--shadow)}
+#dots button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+#bar{position:fixed;z-index:8;left:0;top:0;width:0;height:3px;background:var(--rust);transition:width .45s}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 15px);display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(95vw,780px);padding:9px;background:var(--glass);border:1px solid rgba(34,65,69,.13);border-radius:19px;backdrop-filter:blur(18px);box-shadow:0 14px 42px var(--shadow)}
+button{font:650 11px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:rgba(255,252,244,.8);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,color .2s}
+button:hover{transform:translateY(-2px);border-color:var(--teal)}button:focus-visible{outline:3px solid rgba(150,67,97,.5);outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.active{background:#F1E3E8;border-color:#D9B3C2;color:#450616}
+#hint{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 91px);font-size:9px;letter-spacing:.1em;font-weight:750;color:var(--muted);text-align:center;pointer-events:none;text-transform:uppercase}
+#lens{position:fixed;z-index:7;width:220px;height:220px;border-radius:50%;border:3px solid var(--rust);box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 0 0 5px rgba(255,255,255,.28);overflow:hidden;pointer-events:none;display:none;background:var(--paper)}
+#lens canvas{display:block;width:220px;height:220px}
+#read{position:fixed;z-index:9;inset:clamp(66px,9vh,94px) 12px clamp(94px,13vh,118px);max-width:850px;margin:auto;display:none;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:clamp(20px,4vw,38px);box-shadow:0 25px 80px rgba(34,65,69,.3)}
+.readtop{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.read-kicker{font-size:9px;letter-spacing:.18em;font-weight:850;text-transform:uppercase;color:var(--teal)}
+.readtop small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+#read h2{font:600 clamp(23px,3vw,31px)/1.12 Georgia,serif;color:var(--teal);letter-spacing:-.025em;margin:23px 0 8px}
+#read h3{font:750 12px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--rust);margin:18px 0 7px}
+#read p,#read li{font-size:14px;line-height:1.7;color:#2d4a4d}
+#read ul{padding-left:20px;margin:7px 0 16px}#read li{padding:3px 0}
+#read .take{margin:17px 0 22px;padding:14px 17px;border-left:3px solid var(--rust);background:#E4EBDB;border-radius:0 12px 12px 0;color:var(--ink);font:600 14px/1.55 Georgia,serif}
+#read .readsource{margin-top:28px;padding-top:13px;border-top:1px solid var(--line);font-size:10px;line-height:1.6;color:var(--muted)}
+#read a{color:var(--teal);font-weight:700}
+#read button{flex:none}
+@media(max-width:650px){
+ header{top:calc(env(safe-area-inset-top,0px) + 12px);max-width:70vw}
+ .kicker{font-size:8px;margin-bottom:6px}h1{font-size:23px}header p{font-size:9px;max-width:260px}
+ #counter{top:calc(env(safe-area-inset-top,0px) + 13px);font-size:8px;padding:8px 10px;right:10px}
+ nav{width:96vw;gap:5px;padding:7px;border-radius:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}nav button{font-size:10px;padding:9px 10px}
+ #dots{right:5px;gap:6px}#dots button{width:25px;height:25px;font-size:9px}
+ #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 83px);font-size:8px;max-width:90vw}
+ #read{inset:64px 7px 91px;padding:18px;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Rediseño: tipografía, menú inferior con índice de caras y panel de lectura */
+:root{--serif:Alegreya,Georgia,serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}
+html,body{background:#22282A;font-family:var(--sans)}
+body:before{background:linear-gradient(transparent 60%,rgba(0,0,0,.2))}
+.kicker{font:400 14px var(--sans);letter-spacing:0;text-transform:none;color:#B9CBB1;margin-bottom:6px}
+h1{color:#FBEDD0;font:700 clamp(26px,2.8vw,36px)/1.05 var(--serif);letter-spacing:0}
+header p{color:#CFD8CC;font:400 14px/1.45 var(--sans);max-width:36ch}
+#counter{background:none;border:0;box-shadow:none;backdrop-filter:none;color:#FBEDD0;font:400 16px var(--serif);letter-spacing:0;padding:0;max-width:40vw;text-align:right}
+#lens{z-index:2;border-color:#FBEDD0}
+button{font:700 14px/1.2 var(--sans);border-radius:4px;padding:9px 12px;background:transparent;border:1px solid transparent;color:#2B3234}
+button:hover{transform:none;background:#F1E3E8}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;width:min(96vw,1040px);padding:6px 10px;background:#FBEDD0;border:0;border-top:4px solid #964361;border-radius:0;backdrop-filter:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+nav .g{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav button.primary{background:#2B3234;color:#FBEDD0}nav button.primary:hover{background:#3d4547}
+nav button.active{background:#964361;color:#fff;border-color:#964361}
+#bZ{display:none}#bLens.active~#bZ{display:inline-block}
+#dots{position:static;transform:none;flex-direction:row;gap:2px;margin:0 4px}
+#dots button{width:auto;min-width:0;height:auto;padding:7px 9px;border-radius:0;border:0;border-bottom:3px solid #E3D8BC;background:transparent;box-shadow:none;backdrop-filter:none;color:#5A6461;font:400 14px var(--sans)}
+#dots button b{font:700 18px/1 var(--serif)}
+#dots button.seen{border-bottom-color:#8FA68A}
+#dots button.on{background:#E4EBDB;border-bottom-color:#964361;color:#2B3234}
+#dots .lb{display:none}
+@media(min-width:900px){#dots .lb{display:inline}}
+@media(min-width:620px){#dots button.on .lb{display:inline}}
+#dots{gap:4px}#dots button{padding:9px 13px;font-size:15px}#dots button.on{font-weight:700}
+header p,.kicker{transition:opacity .4s}body.sel header p,body.sel .kicker{opacity:0}
+button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:transparent}
+#hint{color:#CFD8CC;text-transform:none;letter-spacing:0;font:400 14px var(--sans);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transition:opacity .8s}
+#hint.off{opacity:0}
+#read{background:#FBEDD0;border:0;border-top:5px solid #964361;border-radius:0}
+#read p,#read li{font:400 16px/1.65 var(--sans);color:#2B3234;max-width:64ch}
+#read h2{font:700 clamp(25px,3vw,32px)/1.1 var(--serif);color:#2B3234;letter-spacing:0;margin:30px 0 8px;scroll-margin-top:6px}
+#read h3{font:700 16px/1.3 var(--sans);text-transform:none;letter-spacing:0;color:#964361;margin:20px 0 4px}
+#read .take{border-left:4px solid #964361;border-radius:0;font:400 20px/1.4 var(--serif);max-width:none}
+#read .readsource{font:400 13px/1.6 var(--sans)}
+.read-kicker{font:400 15px var(--sans);text-transform:none;letter-spacing:0;color:#2B3234}
+.rtoc{display:flex;flex-wrap:wrap;gap:4px 18px;margin:-4px 0 6px}
+.rtoc a{font:700 14px var(--sans);color:#2B3234;text-decoration:none;padding:5px 0;border-bottom:2px solid #8FA68A}
+.rtoc a:hover{border-color:#964361;color:#964361}
+#read button{background:#2B3234;color:#FBEDD0}#read button:hover{background:#3d4547}
+@media(max-width:650px){#hint{bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}#read{inset:64px 7px 136px}nav button{font-size:13px;padding:8px 9px}header p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+/* Paleta: grafito, verde salvia y crema, con esquinas redondeadas */
+#bar{background:#A9BFA0}
+nav{border:1px solid rgba(43,50,52,.14);border-radius:22px;padding:8px 10px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+button{border-radius:12px}
+#dots button{border:0;border-radius:12px;background:transparent}
+#dots button.on{background:#DDE7D6;box-shadow:inset 0 0 0 2px #8FA68A}
+#dots button.seen::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#8FA68A;vertical-align:middle}
+nav button.active{background:#46634F;border-color:#46634F}
+#read{border:1px solid #E3D8BC;border-radius:26px;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+#read .take{border-radius:0 18px 18px 0;background:#E4EBDB}
+#read h3{color:#964361}
+.rtoc a{background:#E4EBDB;border:0;border-radius:999px;padding:6px 14px}
+.rtoc a:hover{background:#DDE7D6;color:#2B3234}
+#read button{border-radius:12px}
+#lens{border-color:#DDE7D6}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Tríptico 3D interactivo sobre problemas de conducta"></canvas>
+<div id="bar"></div>
+<header>
+  <div class="kicker">Capítulo 1: programas de desarrollo social y afectivo</div>
+  <h1>Problemas de conducta</h1>
+  <p>Tres paneles, cada uno con frente y reverso. Elige uno abajo.</p>
+</header>
+<div id="counter">Vista general</div>
+<div id="hint">Elige un panel para acercarte. Con «Dar vuelta» ves su reverso.</div>
+<div id="lens"><canvas id="lensc"></canvas></div>
+<div id="read" aria-live="polite"></div>
+<nav aria-label="Controles del tríptico">
+  <div class="g"><div id="dots" role="group" aria-label="Elegir panel"></div><button id="bAll" title="Volver a ver los tres paneles (Esc)">Vista general</button></div>
+  <div class="g"><button id="bFlip" class="primary" title="Dar vuelta al panel elegido (F)">Dar vuelta</button><button id="bOpen" title="Plegar o desplegar el tríptico">Plegar</button><button id="bEx" title="Exposición (E)">Exposición</button><button id="bRead" title="Leer el panel elegido (R)">Lectura</button><button id="bLens" title="Lupa (L)">Lupa</button><button id="bZ" title="Zoom de la lupa (Z)">Zoom ×1.8</button></div>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),T=window.THREE;
+if(!T||!window.gsap){document.body.innerHTML='<p style="padding:2rem;font:16px system-ui">No se pudieron cargar las bibliotecas 3D. Conéctate a internet y vuelve a abrir este archivo.</p>';return;}
+const PALETTE={paper:'#FBEDD0',paper2:'#F4E9CF',ink:'#2B3234',muted:'#5A6461',teal:'#46634F',teal2:'#8FA68A',rust:'#964361',sand:'#E8D6B0',line:'#E3D8BC',white:'#FFFCF4',pale:'#DDE7D6',pink:'#F1E3E8',wine:'#4B1F2E'};
+const SRC='Mario Alberto Vázquez Ramírez, Programas de desarrollo social/afectivo para alumnos con problemas de conducta. Manual para psicólogos y educadores, capítulo I, pp. 11–19.';
+const PDF='https://educacionespecial.sep.gob.mx/storage/recursos/2023/05/OibGAx2mxV-1libro_conducta.pdf';
+const PAGES=[
+{num:'01',tag:'Cara 1 · Qué es',title:'¿Cuándo es un problema de conducta?',lead:'Si pasa una sola vez, no es un problema. Tiene que ser intenso, duradero y frecuente.',
+ blocks:[{h:'Qué es',p:'Es una conducta que no se ajusta a las normas mínimas de convivencia y que es intensa, duradera y frecuente. Afecta el aprendizaje del niño y de las personas que están con él.'},
+ {h:'Tres cosas que hay que ver juntas',items:['Frecuencia: ¿cada cuánto pasa? Un día malo no es lo mismo que algo que se repite.','Intensidad: ¿qué tan fuerte es y cuánto daña al niño y a los demás?','Duración: ¿cuánto tiempo lleva? Si ya son meses, es un patrón.']},
+ {h:'Qué puede afectar',p:'Su participación en clase, sus calificaciones, cómo se lleva con sus compañeros y cómo se adapta en casa y en su comunidad.'}],
+ take:'Un mal día no es un problema de conducta. Hay que ver si se repite.'},
+{num:'02',tag:'Cara 2 · De dónde viene',title:'No es culpa solo del niño',lead:'No es culpa del niño ni solo del entorno. Es un trabajo en conjunto: alumno, familia y escuela.',
+ blocks:[{h:'Quiénes intervienen',items:['Alumno: su forma de ser, su desarrollo y las habilidades que ya tiene.','Escuela: las reglas, cómo se enseña, las relaciones y los apoyos.','Familia y comunidad: lo que vive en casa y en su entorno.']},
+ {h:'Dos errores comunes',p:'Culpar solo al niño está mal, y culpar solo a la familia o a la escuela también. El libro dice que todo actúa al mismo tiempo, aunque no en la misma proporción.'},
+ {h:'Qué cambia al verlo así',p:'Ya no se trata solo de corregir al niño. También hay que ver qué del entorno se puede cambiar para que se relacione mejor.'}],
+ take:'Entender el entorno no es justificar la conducta, es ver qué está pasando para apoyar mejor.'},
+{num:'03',tag:'Cara 3 · Qué le falta',title:'Le falta aprender, no está mal',lead:'El niño no está mal. Todavía no desarrolla habilidades socioafectivas, y eso se aprende.',
+ blocks:[{h:'Las habilidades se aprenden',p:'Nadie nace sabiendo conversar, trabajar en equipo, esperar turno o controlar sus emociones. Se aprende con experiencias y con acompañamiento.'},
+ {h:'De una capacidad general a una conducta concreta',items:['Compartición: prestar un material o compartir algo.','Conciencia de las reglas: esperar turno, respetar reglas y pedir permiso.','Asertividad: pedir su lápiz sin arrebatarlo y decir lo que necesita con respeto.','Autorregulación emocional: reconocer el enojo y controlarse antes de actuar.']},
+ {h:'Que lo aprendido sirva en otros lugares',p:'Cuando el niño aprende algo concreto, como no agredir al enojarse, también desarrolla una habilidad más grande que le sirve en otras situaciones.'}],
+ take:'Quitar la conducta no basta: el niño tiene que aprender cómo actuar de otra forma.'},
+{num:'04',tag:'Cara 4 · Lo que no sirve',title:'El castigo no enseña',lead:'Sacarlo del salón, quitarle el recreo o aislarlo no le enseña qué hacer en lugar de pegar.',
+ blocks:[{h:'Lo que pasa si solo se castiga',p:'Solo se busca que pare la conducta, pero no se ve qué habilidad le falta ni se le da práctica para resolver las cosas de otra forma. Además, aislarlo le quita oportunidades de convivir y aprender.'},
+ {h:'Cambiar la pregunta',items:['En lugar de: “¿cómo hago que deje de empujar?”','Preguntar: “¿qué necesita aprender para resolverlo sin empujar?”','Enseñar: pedir las cosas, esperar turno, decir que se molestó y negociar.','Practicar: ensayar con acompañamiento y reconocer lo que va logrando.']},
+ {h:'Desarrollar, no solo quitar',p:'Para el libro, primero se desarrollan las habilidades. Cuando el niño ya tiene con qué actuar, las conductas inadecuadas pueden ir desapareciendo.'}],
+ take:'Decirle que se equivocó no le enseña qué hacer. Hay que enseñarle otra forma.'},
+{num:'05',tag:'Cara 5 · Quién interviene',title:'Es un trabajo en conjunto',lead:'No le toca solo a la familia ni solo a la escuela. El psicólogo orienta y acompaña.',
+ blocks:[{h:'Qué hace el psicólogo',items:['Asesorar a papás y maestros para manejar las conductas que dificultan la convivencia.','Diseñar y aplicar programas de desarrollo socioafectivo con los alumnos.']},
+ {h:'Cada quien tiene su parte',p:'El alumno aprende y practica; la escuela da oportunidades y apoyos; la familia acompaña y mantiene los acuerdos; y los profesionales orientan y organizan el trabajo.'},
+ {h:'Los cambios llevan tiempo',p:'No hay soluciones mágicas ni rápidas. La intervención necesita tiempo, orden y constancia, y no funciona si no se cambia nada del entorno.'}],
+ take:'No se trata de arreglar al niño, sino de apoyarlo entre todos para que aprenda.'},
+{num:'06',tag:'Cara 6 · El juego',title:'Aprender jugando',lead:'Son actividades con un propósito para que el niño desarrolle sus habilidades de forma divertida.',
+ blocks:[{h:'¿Qué se practica jugando?',items:['Convivencia: tomar en cuenta a los demás y respetar espacios y tiempos.','Reglas: aceptar acuerdos y esperar turno.','Cooperación: compartir y trabajar en equipo.','Emociones: expresarlas, reconocerlas y aprender a controlarlas.']},
+ {h:'Un espacio para equivocarse',p:'En el juego el niño puede equivocarse, corregir y probar otra respuesta sin que las consecuencias sean tan graves como en la vida real. También crea lazos con sus compañeros.'},
+ {h:'No es jugar por jugar',p:'Las actividades tienen un objetivo y las guía alguien (mediador o facilitador). La diversión es necesaria, pero lo importante es lo que el niño aprende.'}],
+ take:'Jugar sirve para practicar habilidades que después va a necesitar todos los días.'}
+];
+
+// Herramientas de composición editorial en Canvas: cada cara se dibuja como una sola superficie.
+const CW=1050,CH=1470;
+const TABS=['#2B3234','#964361','#46634F','#4B1F2E','#3E4547','#6E8A72'];
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+// El radio depende del peso del bloque: grandes y oscuros más redondos, filas y fichas más contenidos
+function rounded(c,x,y,w,h,r,fill,stroke=null,lw=2){
+ const dark=fill===PALETTE.ink||fill===PALETTE.wine||fill===PALETTE.teal,note=fill===PALETTE.pale||fill===PALETTE.pink,row=w>800&&h<110;
+ const rad=dark?Math.min(30,h/3):note?Math.min(22,h/3):row?16:Math.min(20,h/4);
+ c.save();if(dark){c.shadowColor='rgba(34,40,42,.3)';c.shadowBlur=18;c.shadowOffsetY=6}
+ rr(c,x,y,w,h,rad);c.fillStyle=dark||note?fill:(fill===PALETTE.paper2?PALETTE.paper2:PALETTE.white);c.fill();c.restore();
+ if(note){c.save();rr(c,x,y,w,h,rad);c.clip();c.fillStyle=fill===PALETTE.pink?PALETTE.rust:PALETTE.teal2;c.fillRect(x,y,7,h);c.restore()}
+ else if(!dark){rr(c,x,y,w,h,rad);c.strokeStyle=PALETTE.line;c.lineWidth=2;c.stroke()}
+}
+function wrap(c,str,x,y,maxWidth,lineHeight,font,color){c.font=font;c.fillStyle=color;const words=String(str).split(/\s+/);let line='';for(const word of words){const test=line?line+' '+word:word;if(c.measureText(test).width>maxWidth&&line){c.fillText(line,x,y);line=word;y+=lineHeight}else line=test}if(line)c.fillText(line,x,y);return y+lineHeight}
+function paragraph(c,str,x,y,w,fontSize=25,color=PALETTE.ink,lineHeight=38){return wrap(c,str,x,y,w,lineHeight,`400 ${fontSize}px "Atkinson Hyperlegible", Arial, sans-serif`,color)}
+function pill(c,label,x,y){if(arguments.length>4)return 0; // las etiquetas sueltas dentro de las filas sobraban
+ c.font='700 19px "Atkinson Hyperlegible",Arial,sans-serif';c.fillStyle=PALETTE.rust;c.fillText(label,x,y);return 0}
+function rule(c,y){rr(c,72,y,96,6,3);c.fillStyle=PALETTE.rust;c.fill()}
+function numberCircle(c,n,x,y,col=PALETTE.rust){const s=String(n);c.fillStyle=col;
+ if(s.length>1){rr(c,x-8,y-8,16,16,5);c.fill();return} // listas sin orden llevan una marca, no un número
+ c.font='700 40px "Alegreya",Georgia,serif';c.textAlign='center';c.fillText(s,x,y+14);c.textAlign='left'}
+function drawBase(c,page,index){
+ c.fillStyle=PALETTE.paper;c.fillRect(0,0,CW,CH);
+ // Pestaña en el borde: dice en qué cara del tríptico estás
+ c.fillStyle=TABS[index];c.beginPath();c.moveTo(CW-86,0);c.lineTo(CW,0);c.lineTo(CW,172);c.lineTo(CW-60,172);c.arcTo(CW-86,172,CW-86,146,26);c.closePath();c.fill();
+ c.fillStyle=PALETTE.paper;c.font='700 66px "Alegreya",Georgia,serif';c.textAlign='center';c.fillText(String(index+1),CW-43,112);c.textAlign='left';
+ c.fillStyle=PALETTE.teal;c.font='700 20px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(page.tag.split(' · ')[1]||page.tag,72,76);
+ c.fillStyle=PALETTE.ink;c.font='700 59px "Alegreya",Georgia,serif';
+ let titleY=166;const titleLines=page.title.length>34?2:1;
+ const max=840;const words=page.title.split(' ');let line='',lines=[];for(const word of words){const t=line?line+' '+word:word;if(c.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);
+ for(const ln of lines){c.fillText(ln,72,titleY);titleY+=66}
+ const leadY=titleY+9;const nextY=paragraph(c,page.lead,74,leadY,870,22,PALETTE.muted,33);
+ rule(c,nextY+9);
+ return nextY+38;
+}
+function drawPage(c,page,index){let y=drawBase(c,page,index);const x=74,w=900;
+ if(index===0){
+  // Three evaluation lenses
+  pill(c,'Observar el patrón',x,y+8);y+=62;
+  rounded(c,x,y,w,118,18,PALETTE.white,PALETTE.line,2);c.fillStyle=PALETTE.rust;c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Definición clave',x+23,y+34);wrap(c,'Conducta que no se ajusta a las normas de convivencia y que es intensa, duradera y frecuente.',x+23,y+72,w-46,27,'400 21px "Alegreya",Georgia,serif',PALETTE.ink);
+  y+=145;
+  const cards=[['01','Frecuencia','¿Cada cuánto pasa?','Un día malo no es lo mismo que una conducta que se repite.'],['02','Intensidad','¿Qué magnitud alcanza?','Ver qué tanto daña al niño y a los demás.'],['03','Duración','¿Cuánto tiempo dura?','Si ya lleva meses, es un patrón y no algo de un día.']];
+  const gap=16,cw=289;
+  cards.forEach((d,i)=>{const xx=x+i*(cw+gap);rounded(c,xx,y,cw,220,19,i===1?PALETTE.pale:PALETTE.white,PALETTE.line,2);numberCircle(c,d[0],xx+38,y+42,i===2?PALETTE.rust:PALETTE.teal);c.fillStyle=PALETTE.ink;c.font='700 20px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(d[1],xx+23,y+85);let yy=wrap(c,d[2],xx+23,y+119,cw-46,30,'700 21px "Alegreya",Georgia,serif',PALETTE.teal);paragraph(c,d[3],xx+23,yy+2,cw-46,17,PALETTE.muted,25)});
+  y+=248;rounded(c,x,y,w,145,19,PALETTE.ink);c.fillStyle='#D7E5DE';c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Una distinción importante',x+28,y+40);wrap(c,'Un mal día o una etapa pasajera no cuenta. Hay que fijarse bien antes de etiquetar.',x+28,y+87,w-56,37,'700 27px "Alegreya",Georgia,serif','#FFFEFA');
+  y+=170; c.fillStyle=PALETTE.rust;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('¿qué puede verse afectado?',x,y+5);
+  const impacts=[['Aprendizaje','Que participe y aprenda en clase'],['Convivencia','Cómo se lleva con compañeros y adultos'],['Entorno','Cómo se adapta en casa y en su comunidad']];
+  impacts.forEach((a,i)=>{const xx=x+i*302;numberCircle(c,String(i+1).padStart(2,'0'),xx+23,y+57,PALETTE.rust);c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(a[0],xx+58,y+53);wrap(c,a[1],xx+58,y+83,225,25,'400 17px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted)});
+  y+=110;rounded(c,x,y,w,135,17,PALETTE.pale);c.fillStyle=PALETTE.teal;c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Para fijarnos mejor',x+23,y+36);
+  const observe=[['Describir','¿Qué hizo exactamente?'],['Ubicar','¿Cuándo y con quién pasa?'],['Valorar','¿Se repite? ¿Qué provoca?']];
+  observe.forEach((q,i)=>{const xx=x+24+i*295;c.fillStyle=PALETTE.rust;c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(q[0],xx,y+75);wrap(c,q[1],xx,y+105,260,22,'400 16px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.ink)});
+ }else if(index===1){
+  pill(c,'Todos intervienen',x,y+8);y+=70;
+  // Three connected context nodes
+  const nodes=[{x:x,y:y,w:270,h:190,n:'01',t:'Alumno',p:'Su forma de ser, su desarrollo y las habilidades que ya tiene.',col:PALETTE.teal},{x:x+315,y:y,w:270,h:190,n:'02',t:'Escuela',p:'Las reglas, cómo se enseña, las relaciones y los apoyos.',col:PALETTE.rust},{x:x+630,y:y,w:270,h:190,n:'03',t:'Familia y comunidad',p:'La familia, lo que vive en casa y en su comunidad.',col:PALETTE.teal2}];
+  nodes.forEach(n=>{rounded(c,n.x,n.y,n.w,n.h,18,PALETTE.white,PALETTE.line,2);c.fillStyle=n.col;0;numberCircle(c,n.n,n.x+36,n.y+50,n.col);c.fillStyle=PALETTE.ink;c.font='700 19px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(n.t,n.x+22,n.y+83);paragraph(c,n.p,n.x+22,n.y+117,n.w-44,19,PALETTE.muted,29)});
+  y+=216;
+  // connector / result
+  c.strokeStyle=PALETTE.rust;c.lineWidth=4;c.beginPath();c.moveTo(x+135,y);c.lineTo(x+765,y);c.moveTo(x+450,y-18);c.lineTo(x+450,y+24);c.stroke();
+  rounded(c,x+135,y+27,630,100,20,PALETTE.teal);c.fillStyle='#D8E8E0';c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.textAlign='center';c.fillText('Resultado de la interacción',x+450,y+58);c.fillStyle='#fff';c.font='700 31px "Alegreya",Georgia,serif';c.fillText('Una forma de relacionarse',x+450,y+93);c.textAlign='left';
+  y+=140; c.fillStyle=PALETTE.rust;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Dos errores comunes',x,y+5);
+  const err=[['Culpar solo al niño','Olvida lo que aporta el entorno.'],['Culpar solo al ambiente','Olvida lo que necesita el niño.']];
+  err.forEach((e,i)=>{const xx=x+i*462;rounded(c,xx,y+18,438,105,15,PALETTE.pink);c.fillStyle=PALETTE.rust;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(e[0],xx+20,y+49);wrap(c,e[1],xx+20,y+78,397,25,'400 18px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.ink)});
+  y+=125;paragraph(c,'Se trabaja con el niño y, al mismo tiempo, con su familia y su escuela.',x,y,w,22,PALETTE.muted,32);
+  y+=85;rounded(c,x,y,w,150,18,PALETTE.wine);c.fillStyle='#D7E5DE';c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Principio de intervención',x+25,y+38);wrap(c,'Trabajar al mismo tiempo con el alumno y con su entorno.',x+25,y+88,w-50,34,'700 27px "Alegreya",Georgia,serif','#fff');
+ }else if(index===2){
+  pill(c,'Capacidades que se desarrollan',x,y+8);y+=67;
+  rounded(c,x,y,w,165,18,PALETTE.ink);c.fillStyle='#C9DED5';c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Idea central del enfoque',x+25,y+35);wrap(c,'No es una enfermedad ni un trastorno. El niño todavía no desarrolla ciertas habilidades socioafectivas, y se pueden aprender.',x+25,y+82,w-50,30,'700 23px "Alegreya",Georgia,serif','#fff');
+  y+=195;
+  c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('De la capacidad a la acción cotidiana',x,y+10);y+=40;
+  const rows=[['Compartición','Prestar un material o compartir algo.','Compartir'],['Conciencia de reglas','Esperar turno, respetar reglas y pedir permiso.','Reglas'],['Asertividad','Pedir su lápiz sin arrebatarlo.','Respeto'],['Autorregulación','Reconocer el enojo y controlarse antes de actuar.','Emociones']];
+  rows.forEach((r,i)=>{const yy=y+i*102;rounded(c,x,yy,w,90,15,i%2?PALETTE.paper2:PALETTE.white,PALETTE.line,1.5);numberCircle(c,String(i+1).padStart(2,'0'),x+38,yy+51,i===3?PALETTE.rust:PALETTE.teal);c.fillStyle=PALETTE.ink;c.font='700 18px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(r[0],x+80,yy+34);wrap(c,r[1],x+80,yy+63,660,25,'400 18px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted);pill(c,r[2],x+765,yy+51,PALETTE.pale,PALETTE.teal)});
+  y+=420;
+  rounded(c,x,y,w,120,18,PALETTE.pink);c.fillStyle=PALETTE.rust;c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Aprender una respuesta abre otras posibilidades',x+24,y+39);wrap(c,'Lo que aprende en una situación le ayuda a convivir en otras.',x+24,y+82,w-48,30,'700 23px "Alegreya",Georgia,serif',PALETTE.ink);
+ }else if(index===3){
+  pill(c,'De la sanción a la enseñanza',x,y+8);y+=65;
+  rounded(c,x,y,420,240,20,PALETTE.pink);rounded(c,x+480,y,420,240,20,PALETTE.pale);
+  c.fillStyle=PALETTE.rust;c.font='700 18px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Respuesta centrada en castigar',x+24,y+46);
+  const left=['Expulsar del salón','Reprender verbalmente','Retirar beneficios','Aislarlo de sus compañeros'];
+  left.forEach((s,i)=>{c.fillStyle=PALETTE.ink;c.beginPath();c.arc(x+35,y+78+i*39,5,0,Math.PI*2);c.fill();c.font='400 20px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(s,x+54,y+84+i*39)});
+  c.fillStyle=PALETTE.teal;c.font='700 18px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Respuesta que enseña',x+504,y+46);
+  const right=['Ver qué habilidad le falta','Mostrarle qué hacer en lugar de eso','Practicar con acompañamiento','Reconocer lo que va logrando'];
+  right.forEach((s,i)=>{numberCircle(c,String(i+1),x+518,y+78+i*40,PALETTE.teal);wrap(c,s,x+555,y+84+i*40,315,25,'400 18px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.ink)});
+  y+=270;
+  // key question banner
+  rounded(c,x,y,w,135,20,PALETTE.wine);c.fillStyle='#D6E5DD';c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Cambiar la pregunta',x+27,y+35);wrap(c,'¿Qué necesita aprender para resolver esto sin empujar?',x+27,y+79,w-54,37,'700 31px "Alegreya",Georgia,serif','#fff');
+  y+=170;
+  c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Ejemplo: si un niño empuja para quitar un objeto…',x,y+5);
+  const steps=[['Pedir','Decir lo que necesita.'],['Esperar','Esperar su turno.'],['Negociar','Llegar a un acuerdo sin agredir.']];
+  steps.forEach((s,i)=>{const xx=x+i*305;rounded(c,xx,y+25,282,105,14,PALETTE.white,PALETTE.line);numberCircle(c,String(i+1),xx+29,y+52,PALETTE.rust);c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(s[0],xx+57,y+58);wrap(c,s[1],xx+20,y+86,244,24,'400 17px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted)});
+  y+=145;paragraph(c,'No basta con quitar la conducta. El niño tiene que aprender otra forma de actuar.',x,y,w,21,PALETTE.muted,31);
+  y+=92;const path=[['Observar','conducta y contexto'],['Identificar','habilidad pendiente'],['Enseñar','una alternativa'],['Practicar','con acompañamiento']];
+  path.forEach((q,i)=>{const xx=x+i*228;rounded(c,xx,y,210,88,13,i===3?PALETTE.pale:PALETTE.white,PALETTE.line);c.fillStyle=PALETTE.rust;c.font='700 14px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(q[0],xx+16,y+31);wrap(c,q[1],xx+16,y+61,178,21,'400 16px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.ink)});
+ }else if(index===4){
+  pill(c,'Coordinación de apoyos',x,y+8);y+=65;
+  // hub diagram
+  rounded(c,x+315,y+10,270,100,18,PALETTE.ink);c.fillStyle='#D9E7E0';c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.textAlign='center';c.fillText('Objetivo compartido',x+450,y+42);c.fillStyle='#fff';c.font='700 27px "Alegreya",Georgia,serif';c.fillText('Adaptación social',x+450,y+75);c.textAlign='left';
+  const partners=[{x:x,y:y+178,t:'Alumno',p:'Aprende y practica habilidades.',col:PALETTE.teal},{x:x+465,y:y+178,t:'Familia',p:'Acompaña y mantiene acuerdos.',col:PALETTE.rust},{x:x,y:y+324,t:'Escuela',p:'Da oportunidades y apoyos.',col:'#5E7D68'},{x:x+465,y:y+324,t:'Profesionales',p:'Orientan y organizan el trabajo.',col:PALETTE.teal}];
+  partners.forEach((n,i)=>{rounded(c,n.x,n.y,435,100,16,PALETTE.white,PALETTE.line);c.save();rr(c,n.x,n.y,435,100,20);c.clip();c.fillStyle=n.col;c.fillRect(n.x,n.y,8,100);c.restore();c.fillStyle=n.col;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(n.t,n.x+26,n.y+40);wrap(c,n.p,n.x+26,n.y+68,380,26,'400 19px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted)});
+  y+=440;
+  rounded(c,x,y,w,230,18,PALETTE.pale);c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Dos funciones del psicólogo de educación especial',x+25,y+35);
+  numberCircle(c,'01',x+47,y+87,PALETTE.teal);c.fillStyle=PALETTE.ink;c.font='700 18px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Asesorar',x+86,y+83);wrap(c,'Orientar a papás y maestros para manejar estas conductas.',x+86,y+112,745,28,'400 19px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted);
+  numberCircle(c,'02',x+47,y+174,PALETTE.rust);c.fillStyle=PALETTE.ink;c.font='700 18px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Diseñar y aplicar',x+86,y+170);wrap(c,'Aplicar actividades con el niño para que desarrolle esas habilidades.',x+86,y+198,745,27,'400 19px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted);
+  y+=245;
+  c.fillStyle=PALETTE.rust;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('El proceso necesita',x,y+5);
+  const needs=['Tiempo','Sistematicidad','Consistencia'];needs.forEach((a,i)=>{const xx=x+i*305;rounded(c,xx,y+23,282,56,15,PALETTE.white,PALETTE.line);c.fillStyle=PALETTE.teal;c.font='700 15px "Atkinson Hyperlegible",Arial,sans-serif';c.textAlign='center';c.fillText(a,xx+141,y+58);c.textAlign='left'});
+ }else{
+  pill(c,'Actividades lúdicas organizadas',x,y+8);y+=65;
+  rounded(c,x,y,w,120,18,PALETTE.ink);c.fillStyle='#D7E5DD';c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('El juego como recurso metodológico',x+25,y+35);wrap(c,'Actividades con un propósito para desarrollar habilidades, no solo para divertir.',x+25,y+89,w-50,34,'700 27px "Alegreya",Georgia,serif','#fff');
+  y+=150;
+  c.fillStyle=PALETTE.teal;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Lo que se ensaya en un entorno protegido',x,y+8);y+=37;
+  const game=[['01','Reglas','Aceptar reglas, respetar espacios y esperar turnos.'],['02','Cooperación','Tomar en cuenta a los demás y trabajar en equipo.'],['03','Emociones','Expresar lo que siente y aprender a controlarlo.'],['04','Resolución','Equivocarse, corregir y probar otra forma.']];
+  game.forEach((g,i)=>{const yy=y+i*100;rounded(c,x,yy,w,86,15,i%2?PALETTE.paper2:PALETTE.white,PALETTE.line);numberCircle(c,g[0],x+37,yy+47,i===3?PALETTE.rust:PALETTE.teal);c.fillStyle=PALETTE.ink;c.font='700 17px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText(g[1],x+80,yy+32);wrap(c,g[2],x+80,yy+60,755,25,'400 19px "Atkinson Hyperlegible",Arial,sans-serif',PALETTE.muted)});
+  y+=410;
+  rounded(c,x,y,w,145,18,PALETTE.pink);c.fillStyle=PALETTE.rust;c.font='700 16px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Jugar por jugar  ≠  jugar para desarrollar',x+25,y+35);wrap(c,'Cada actividad tiene un objetivo y alguien que la guía.',x+25,y+75,w-50,31,'700 25px "Alegreya",Georgia,serif',PALETTE.ink);
+  y+=170;paragraph(c,'Divertirse es importante, pero lo que se busca es que el niño use esas habilidades en la escuela, en su casa y en su comunidad.',x,y,w,21,PALETTE.muted,31);
+ }
+ // footer / publication reference on every face
+ c.fillStyle=PALETTE.teal2;c.fillRect(72,CH-86,CW-144,2);
+ c.fillStyle=PALETTE.teal;c.font='700 14px "Atkinson Hyperlegible",Arial,sans-serif';c.font='400 46px "Alegreya",Georgia,serif';c.fillStyle=PALETTE.rust;c.fillText('D',72,CH-34);c.fillStyle=PALETTE.teal2;c.fillText('G',97,CH-34);c.fillStyle=PALETTE.muted;c.font='400 15px "Atkinson Hyperlegible",Arial,sans-serif';c.fillText('Daniel Odilon Gregorio',142,CH-40);
+ c.fillStyle=PALETTE.muted;c.font='400 13px "Atkinson Hyperlegible",Arial,sans-serif';c.textAlign='right';c.fillText(`Vázquez Ramírez, cap. 1`,978,CH-48);c.textAlign='left';
+ // esquinas redondeadas de la hoja (transparentes: el panel 3D usa alphaTest)
+ c.save();c.globalCompositeOperation='destination-out';c.beginPath();c.rect(0,0,CW,CH);c.moveTo(38,0);c.arcTo(CW,0,CW,CH,38);c.arcTo(CW,CH,0,CH,38);c.arcTo(0,CH,0,0,38);c.arcTo(0,0,CW,0,38);c.closePath();c.fill('evenodd');c.restore();
+}
+function makeTexture(page,index){const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const ctx=cv.getContext('2d');drawPage(ctx,page,index);const tx=new T.CanvasTexture(cv);tx.anisotropy=8;tx.encoding=T.sRGBEncoding;tx.userData={ctx,page,index};tx.needsUpdate=true;return tx}
+
+const D=PAGES.map((p,i)=>({l:p.tag,t:p.title,lead:p.lead,b:p.blocks,take:p.take}));
+const W=3.42,H=4.79,THICK=.085;
+const st={open:0,explode:0},cam={th:0,ph:.055,r:13,tx:0},pointer={x:0,y:0};
+let selected=-1,selectedFace=0,exposed=false,seen=new Set(),lens={on:false,z:1.8},Wd=innerWidth,Hd=innerHeight,mx=0,my=0,drag=null;
+const renderer=new T.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const scene=new T.Scene();scene.background=new T.Color('#22282A');
+const camera=new T.PerspectiveCamera(39,1,.1,100);scene.add(new T.HemisphereLight(0xfff8eb,0x65746e,.95));
+const key=new T.DirectionalLight(0xfff4e6,1.35);key.position.set(3.5,7,8);key.castShadow=true;key.shadow.mapSize.set(1536,1536);Object.assign(key.shadow.camera,{left:-9,right:9,top:7,bottom:-7,near:1,far:28});scene.add(key);
+const fill=new T.DirectionalLight(0xc9e1dc,.48);fill.position.set(-7,3,-4);scene.add(fill);
+const floor=new T.Mesh(new T.PlaneGeometry(240,240),new T.MeshStandardMaterial({color:new T.Color('#151A1C').convertSRGBToLinear(),roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.55;floor.receiveShadow=true;scene.add(floor);
+const root=new T.Group();scene.add(root);const panels=[];const hit=[];
+const slabGeo=(()=>{const r=.14,w=W,h=H,sh=new T.Shape();sh.moveTo(r,0);sh.lineTo(w-r,0);sh.quadraticCurveTo(w,0,w,r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(r,h);sh.quadraticCurveTo(0,h,0,h-r);sh.lineTo(0,r);sh.quadraticCurveTo(0,0,r,0);const g=new T.ExtrudeGeometry(sh,{depth:THICK,bevelEnabled:false,curveSegments:10});g.translate(-w/2,-h/2,-THICK/2);return g})();
+const edgeMat=new T.MeshStandardMaterial({color:'#E8D6B0',roughness:.8});
+for(let i=0;i<3;i++){
+ const pivot=new T.Group(),body=new T.Group();const slab=new T.Mesh(slabGeo,edgeMat.clone());slab.castShadow=true;slab.receiveShadow=true;body.add(slab);
+ pivot.position.x=(i-1)*(W/2+.018);body.position.x=(i-1)*W/2;pivot.add(body);root.add(pivot);
+ const faces=[];
+ for(let side=0;side<2;side++){
+  const tex=makeTexture(PAGES[i+(side?3:0)],i+(side?3:0));
+  const mat=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide,toneMapped:false,alphaTest:.5});
+  const face=new T.Mesh(new T.PlaneGeometry(W-.045,H-.045),mat);face.position.z=side?-(THICK/2+.003):(THICK/2+.003);if(side)face.rotation.y=Math.PI;face.userData={panel:i,side,faceIndex:i+(side?3:0)};body.add(face);faces.push(face);hit.push(face);
+ }
+ panels.push({pivot,body,slab,faces,dim:0,baseX:body.position.x});
+}
+function fitDistance(){const vFov=T.MathUtils.degToRad(camera.fov),hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);const panelH=H/(2*Math.tan(vFov/2));const tripletW=(W*3)/(2*Math.tan(hFov/2));return Math.max(panelH*1.18,tripletW*1.12,8.5)}
+function resize(){Wd=innerWidth;Hd=innerHeight;renderer.setSize(Wd,Hd,false);camera.aspect=Wd/Hd;camera.updateProjectionMatrix();if(selected<0)cam.r=fitDistance()}
+addEventListener('resize',resize);resize();
+function updateApply(){const angle=Math.PI*st.open;panels[0].pivot.rotation.y=angle;panels[2].pivot.rotation.y=angle;panels.forEach((p,i)=>{p.pivot.position.z=-(i-1)*.115*st.open+(i-1)*st.explode*.2;p.body.position.x=p.baseX+(i-1)*st.explode*.16;if(p.glow)p.glow.position.x=p.body.position.x});}
+const dots=$('#dots');const NM=['Qué es','De dónde viene','Qué le falta','Lo que no sirve','Quién interviene','El juego'];
+const sides=[0,0,0],faceOf=i=>i+3*sides[i]; // cada panel recuerda si muestra el frente (cara i) o el reverso (cara i+3)
+for(let i=0;i<3;i++){const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b><span class="lb"></span>';b.setAttribute('aria-label','Panel '+(i+1));b.onclick=()=>select(i);dots.append(b)}
+// Resplandor del panel elegido: queda detrás y no gira con él
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=314;const g=c.getContext('2d');g.shadowColor='#D6E6CC';g.shadowBlur=22;g.fillStyle='#D6E6CC';g.beginPath();g.moveTo(36,27);g.arcTo(230,27,230,311,9);g.arcTo(230,311,27,311,9);g.arcTo(27,311,27,27,9);g.arcTo(27,27,230,27,9);g.closePath();g.fill();g.shadowColor='transparent';g.globalCompositeOperation='destination-out';g.fill();const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+panels.forEach(p=>{const m=new T.Mesh(new T.PlaneGeometry(W+.9,H+.505),new T.MeshBasicMaterial({map:glowTex,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));m.position.set(p.body.position.x,.1975,-THICK/2-.03);p.pivot.add(m);p.glow=m});
+function focusCamera(i){const x=i<0?0:(i-1)*(W+.02),vf=T.MathUtils.degToRad(camera.fov),hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);gsap.to(cam,{tx:x,r:i<0?fitDistance():Math.min(fitDistance(),Math.max(6.6,H/(2*Math.tan(vf/2))*1.22,W/(2*Math.tan(hf/2))*1.15)),duration:1.15,ease:'power3.inOut'});}
+function explode(){if(st.open>.1){return;}if(exposed){gsap.to(st,{explode:0,duration:1,ease:'power2.inOut',onUpdate:updateApply,onComplete:()=>{exposed=false;ui()}})}else{exposed=true;gsap.to(st,{explode:1,duration:1,ease:'power2.out',onUpdate:updateApply,onComplete:ui})}ui()}
+function reading(force=false){const e=$('#read'),on=force||e.style.display!=='block';e.style.display=on?'block':'none';if(on){const indexes=selected<0?[0,1,2,3,4,5]:[faceOf(selected)];e.innerHTML=`<div class="readtop"><div><div class="read-kicker">Lectura completa · Problemas de conducta</div><small>Capítulo I · Conceptos e implicaciones prácticas</small></div><button id="closeRead">Cerrar ×</button></div>`+(indexes.length>1?'<div class="rtoc">'+indexes.map(i=>`<a href="#r${i}" data-i="${i}">${PAGES[i].num}. ${PAGES[i].title}</a>`).join('')+'</div>':'')+indexes.map(i=>{const p=PAGES[i];return `<h2 id="r${i}">${p.num}. ${p.title}</h2><p>${p.lead}</p>`+p.blocks.map(b=>`<h3>${b.h}</h3>`+(b.p?`<p>${b.p}</p>`:'')+(b.items?'<ul>'+b.items.map(v=>`<li>${v}</li>`).join('')+'</ul>':'')).join('')+`<div class="take">${p.take}</div>`}).join('')+`<div class="readsource"><strong>Fuente base:</strong> ${SRC}<br><a href="${PDF}" target="_blank" rel="noopener">Consultar el manual original (PDF)</a></div>`;$('#closeRead').onclick=()=>reading(false);e.querySelectorAll('.rtoc a').forEach(a=>a.onclick=ev=>{ev.preventDefault();$('#r'+a.dataset.i).scrollIntoView({block:'start'})});e.scrollTop=0;}ui()}
+let lensRenderer=null,lensCamera=null;const L=220;
+function lensOn(v){lens.on=v;if(v&&!lensRenderer){lensCamera=new T.PerspectiveCamera();lensRenderer=new T.WebGLRenderer({canvas:$('#lensc'),antialias:true,alpha:false});lensRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));lensRenderer.setSize(L,L,false);lensRenderer.shadowMap.enabled=true;lensRenderer.outputEncoding=T.sRGBEncoding;lensRenderer.toneMapping=T.ACESFilmicToneMapping;lensRenderer.toneMappingExposure=1.12;}if(!v)$('#lens').style.display='none';ui()}
+const raycaster=new T.Raycaster(),mouseNdc=new T.Vector2();
+function pick(e){mouseNdc.set(e.clientX/Wd*2-1,-(e.clientY/Hd)*2+1);raycaster.setFromCamera(mouseNdc,camera);const h=raycaster.intersectObjects(hit,false)[0];return h?h.object:null}
+const cv=$('#c');
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,th:cam.th,ph:cam.ph,moved:false,type:e.pointerType};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;pointer.x=mx/Wd*2-1;pointer.y=-(my/Hd)*2+1;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved){cam.th=drag.th-dx*.006;cam.ph=Math.max(-.45,Math.min(.85,drag.ph+dy*.0045));}}if(lens.on){const l=$('#lens');l.style.display='block';l.style.left=Math.max(4,Math.min(Wd-L-4,mx-L/2))+'px';l.style.top=Math.max(4,Math.min(Hd-L-4,my-L/2))+'px';}});
+cv.addEventListener('pointerup',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.type==='touch'&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)go(dx<0?1:-1);else if(!drag.moved){const o=pick(e);if(o){if(o.userData.panel!==selected)select(o.userData.panel)}else if(selected>=0)select(-1);}drag=null});
+cv.addEventListener('pointerleave',()=>{if(!drag&&lens.on)$('#lens').style.display='none'});
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.r=Math.max(4.5,Math.min(35,cam.r*(1+e.deltaY*.001)))},{passive:false});
+// Pinch-to-zoom for touch screens.
+let pinch=null;cv.addEventListener('touchstart',e=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r:cam.r}}},{passive:true});cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);cam.r=Math.max(4.5,Math.min(35,pinch.r*pinch.d/d))}},{passive:true});cv.addEventListener('touchend',()=>{pinch=null},{passive:true});
+$('#bOpen').onclick=toggle;$('#bFlip').onclick=flip;$('#bEx').onclick=explode;$('#bRead').onclick=()=>reading();$('#bLens').onclick=()=>lensOn(!lens.on);$('#bZ').onclick=()=>{lens.z=lens.z===1.8?2.5:1.8;$('#bZ').textContent='Zoom ×'+lens.z};
+addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight')go(1);else if(k==='ArrowLeft')go(-1);else if(k==='f'||k==='F')flip();else if(k==='e'||k==='E')explode();else if(k==='l'||k==='L')lensOn(!lens.on);else if(k==='z'||k==='Z')$('#bZ').click();else if(k==='r'||k==='R')reading();else if(k==='Escape'){if($('#read').style.display==='block')reading(false);else select(-1)}else if(k.length===1&&'123456'.includes(k))face(+k-1)});
+function setSide(i,s,dur=.95,delay=0){sides[i]=s;seen.add(String(faceOf(i)));gsap.to(panels[i].body.rotation,{y:s*Math.PI,duration:dur,delay,ease:'power3.inOut'})}
+function ui(){document.body.classList.toggle('sel',selected>=0);[...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===selected);b.classList.toggle('seen',seen.has(String(i))&&seen.has(String(i+3)));b.querySelector('.lb').textContent=' '+NM[faceOf(i)]});
+ $('#bar').style.width=(seen.size/6*100)+'%';$('#bOpen').textContent=st.open>.5?'Desplegar':'Plegar';$('#bAll').disabled=selected<0;
+ $('#bLens').classList.toggle('active',lens.on);$('#bRead').classList.toggle('active',$('#read').style.display==='block');$('#bEx').classList.toggle('active',exposed);
+ $('#counter').textContent=selected<0?'Vista general · '+seen.size+' de 6 caras vistas':'Panel '+(selected+1)+' ('+(sides[selected]?'reverso':'frente')+'): '+PAGES[faceOf(selected)].title}
+// Elegir un panel solo enfoca, ilumina y atenúa los otros: ya no pliega ni despliega nada
+function select(i){if(i>=0&&st.open>.5)gsap.to(st,{open:0,duration:1.15,ease:'power3.inOut',onUpdate:updateApply,onComplete:ui});
+ selected=i;if(i>=0)seen.add(String(faceOf(i)));focusCamera(i);
+ panels.forEach((p,j)=>{gsap.to(p,{dim:i<0||i===j?0:1,duration:.65,onUpdate(){const k=1-.23*p.dim,f=1-.5*p.dim;p.slab.material.color.setRGB(.9*k,.78*k,.55*k);p.faces.forEach(m=>m.material.color.setRGB(f,f,f))}});if(p.glow)gsap.to(p.glow.material,{opacity:i===j?.9:0,duration:.5})});
+ if($('#read').style.display==='block')reading(true);ui()}
+function face(k){k=Math.max(0,Math.min(5,k));const i=k%3,s=k>2?1:0;if(sides[i]!==s)setSide(i,s);select(i)}
+function go(d){if(selected<0)select(d>0?0:2);else select(Math.max(0,Math.min(2,selected+d)))}
+function flip(){if(selected<0){const s=sides[0]^1;[0,1,2].forEach(j=>setSide(j,s,.95,j*.07))}else setSide(selected,sides[selected]^1);if($('#read').style.display==='block')reading(true);ui()}
+function toggle(){const fold=st.open<.5;if(fold){select(-1);[0,1,2].forEach(j=>{if(sides[j])setSide(j,0,.5)})}gsap.to(st,{open:fold?1:0,duration:1.45,ease:'power3.inOut',onUpdate:updateApply,onComplete:ui});ui()}
+$('#bAll').onclick=()=>select(-1);
+const redraw=()=>panels.forEach(p=>p.faces.forEach(f=>{const t=f.material.map,u=t.userData;drawPage(u.ctx,u.page,u.index);t.needsUpdate=true}));
+if(document.fonts&&document.fonts.load)Promise.all(['700 40px "Alegreya"','400 20px "Alegreya"','400 20px "Atkinson Hyperlegible"','700 20px "Atkinson Hyperlegible"'].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});
+['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>$('#hint').classList.add('off'),{once:true}));
+updateApply();ui();
+const target=new T.Vector3();
+(function loop(tm){requestAnimationFrame(loop);const th=cam.th+(drag?0:pointer.x*.035),ph=cam.ph+(drag?0:pointer.y*.025);camera.position.set(cam.tx+cam.r*Math.sin(th)*Math.cos(ph),cam.r*Math.sin(ph),cam.r*Math.cos(th)*Math.cos(ph));camera.lookAt(target.set(cam.tx,0,0));key.position.x=3.5+pointer.x*2;renderer.render(scene,camera);if(lens.on&&lensRenderer&&$('#lens').style.display==='block'){lensCamera.copy(camera);lensCamera.setViewOffset(Wd*lens.z,Hd*lens.z,mx*lens.z-L/2,my*lens.z-L/2,L,L);lensRenderer.render(scene,lensCamera)}})(0);
+})();
+</script>
+</body>
+</html>
